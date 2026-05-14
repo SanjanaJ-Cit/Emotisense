@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-emotion-joy: var(--emotion-joy);
+  --color-emotion-trust: var(--emotion-trust);
+  --color-emotion-anger: var(--emotion-anger);
+  --color-emotion-fear: var(--emotion-fear);
+  --color-emotion-sadness: var(--emotion-sadness);
+  --color-emotion-surprise: var(--emotion-surprise);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Neural Dark palette */
+  --background: oklch(0.13 0.04 280);
+  --foreground: oklch(0.97 0.01 280);
+
+  --card: oklch(0.18 0.05 278);
+  --card-foreground: oklch(0.97 0.01 280);
+
+  --popover: oklch(0.18 0.05 278);
+  --popover-foreground: oklch(0.97 0.01 280);
+
+  --primary: oklch(0.62 0.22 285);
+  --primary-foreground: oklch(0.99 0.005 280);
+  --primary-glow: oklch(0.78 0.18 295);
+
+  --secondary: oklch(0.24 0.06 278);
+  --secondary-foreground: oklch(0.97 0.01 280);
+
+  --muted: oklch(0.22 0.05 278);
+  --muted-foreground: oklch(0.68 0.04 275);
+
+  --accent: oklch(0.78 0.18 295);
+  --accent-foreground: oklch(0.13 0.04 280);
+
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.99 0.005 280);
+
+  --border: oklch(0.28 0.06 280 / 60%);
+  --input: oklch(0.24 0.06 278);
+  --ring: oklch(0.62 0.22 285);
+
+  /* Emotion semantic tokens */
+  --emotion-joy: oklch(0.82 0.17 90);
+  --emotion-trust: oklch(0.7 0.16 175);
+  --emotion-anger: oklch(0.65 0.24 25);
+  --emotion-fear: oklch(0.6 0.18 305);
+  --emotion-sadness: oklch(0.6 0.16 245);
+  --emotion-surprise: oklch(0.78 0.18 50);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, oklch(0.62 0.22 285), oklch(0.78 0.18 295));
+  --gradient-aurora: radial-gradient(at 20% 0%, oklch(0.4 0.18 285 / 50%) 0%, transparent 50%),
+    radial-gradient(at 80% 100%, oklch(0.5 0.2 305 / 40%) 0%, transparent 50%),
+    radial-gradient(at 50% 50%, oklch(0.3 0.12 270 / 30%) 0%, transparent 70%);
+  --gradient-card: linear-gradient(180deg, oklch(0.2 0.05 278 / 90%), oklch(0.16 0.04 278 / 90%));
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px -8px oklch(0.62 0.22 285 / 60%);
+  --shadow-elegant: 0 20px 60px -20px oklch(0.05 0.02 280 / 80%);
+  --shadow-card: 0 8px 32px -8px oklch(0.05 0.02 280 / 60%);
+
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image: var(--gradient-aurora);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(0.4 0.08 285 / 30%);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .neural-grid {
+    background-image:
+      linear-gradient(oklch(0.4 0.08 285 / 8%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.4 0.08 285 / 8%) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px -5px oklch(0.62 0.22 285 / 50%); }
+  50% { box-shadow: 0 0 40px -2px oklch(0.78 0.18 295 / 80%); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
